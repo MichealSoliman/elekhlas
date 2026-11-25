@@ -1,0 +1,21 @@
+{
+  "name": "elekhlas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify && node -e \"const f=require('fs'),p='dist/output.css';f.writeFileSync(p,f.readFileSync(p,'utf8').split('../webfonts/').join('/assets/webfonts/'))\"",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "sync:footer": "node sync_footer.js",
+    "build:css:home": "tailwindcss -c ./tailwind.home.config.js -i ./src/home.css -o ./dist/home.css --minify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "autoprefixer": "^10.6.0",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^3.4.19"
+  }
+}

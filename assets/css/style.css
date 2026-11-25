@@ -1,0 +1,489 @@
+ /* <!-- Custom Styles --> */
+  
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        /* Tajawal Local Fonts - Performance Optimized */
+
+@font-face {
+    font-family: 'Tajawal';
+    src: url('../fonts/Tajawal-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Tajawal';
+    src: url('../fonts/Tajawal-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Tajawal';
+    src: url('../fonts/Tajawal-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Tajawal';
+    src: url('../fonts/Tajawal-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+        
+        :root {
+            --primary-color: #eb1a32;
+            --primary-dark: #c51628;
+            --primary-light: #ff3b52;
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-color);
+        }
+        
+        .text-primary {
+            color: var(--primary-color);
+        }
+        
+        .hover-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .border-primary {
+            border-color: var(--primary-color);
+        }
+        
+        /* Smooth Scroll & Layout Safeguards */
+        html, body {
+            scroll-behavior: smooth;
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+        
+        /* Hero Background */
+        .hero-gradient {
+            background: linear-gradient(135deg, #eb1a32 0%, #c51628 50%, #a01220 100%);
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scale-on-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .scale-on-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(235, 26, 50, 0.2);
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Card Hover Effect */
+        .service-card {
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        /* Image Overlay */
+        .image-overlay {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .image-overlay:hover::after {
+            opacity: 1;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #eb1a32 0%, #ff3b52 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Floating Action Buttons Container (Phone + WhatsApp) */
+        .floating-actions {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .floating-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2.5s infinite;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .floating-btn-phone {
+            background-color: #eb1a32;
+        }
+
+        .floating-btn-whatsapp {
+            background-color: #25d366;
+        }
+
+        .floating-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .floating-actions {
+                bottom: 74px;
+                left: 16px;
+                gap: 10px;
+            }
+            
+            .floating-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 1.3rem;
+            }
+
+            .floating-btn svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease, visibility 0.3s ease;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+            visibility: visible;
+            pointer-events: auto;
+        }
+        
+        /* Section Spacing */
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 50px 0;
+            }
+        }
+        
+        /* Star Rating */
+        .star-rating {
+            color: #fbbf24;
+        }
+
+        /* SVG Sizing Safeguards */
+        svg {
+            display: inline-block;
+            vertical-align: middle;
+            max-width: 100%;
+            flex-shrink: 0;
+        }
+        svg.w-1\.5 { width: 6px !important; height: 6px !important; }
+        svg.w-2 { width: 8px !important; height: 8px !important; }
+        svg.w-2\.5 { width: 10px !important; height: 10px !important; }
+        svg.w-3 { width: 12px !important; height: 12px !important; }
+        svg.w-3\.5 { width: 14px !important; height: 14px !important; }
+        svg.w-4 { width: 16px !important; height: 16px !important; }
+        svg.w-4\.5 { width: 18px !important; height: 18px !important; }
+        svg.w-5 { width: 20px !important; height: 20px !important; }
+        svg.w-5\.5 { width: 22px !important; height: 22px !important; }
+        svg.w-6 { width: 24px !important; height: 24px !important; }
+        svg.w-7 { width: 28px !important; height: 28px !important; }
+        svg.w-8 { width: 32px !important; height: 32px !important; }
+        svg.w-10 { width: 40px !important; height: 40px !important; }
+        svg.w-12 { width: 48px !important; height: 48px !important; }
+
+/* ==========================================================================
+   Mega Footer Styles & Precision Responsive Layout
+   ========================================================================== */
+.footer-trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+@media (min-width: 640px) {
+    .footer-trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .footer-trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.footer-main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+@media (min-width: 640px) {
+    .footer-main-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+@media (min-width: 1024px) {
+    .footer-main-grid {
+        grid-template-columns: 1.25fr 1fr 1fr 1.15fr;
+        gap: 2.5rem;
+        align-items: start;
+    }
+}
+
+.footer-col h3, .footer-col h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+    padding-right: 0.75rem;
+    border-right: 4px solid var(--primary-color, #eb1a32);
+    display: flex;
+    align-items: center;
+}
+
+.footer-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.footer-link-item a {
+    color: #cbd5e1;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.footer-link-item a:hover {
+    color: #ffffff;
+    transform: translateX(-4px);
+}
+
+.footer-link-item a i.arrow-icon {
+    color: var(--primary-color, #eb1a32);
+    font-size: 0.75rem;
+    margin-left: 0.5rem;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.footer-link-item a:hover i.arrow-icon {
+    transform: translateX(-2px);
+}
+
+.footer-badge-tag {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(30, 41, 59, 0.85);
+    color: #cbd5e1;
+    border: 1px solid rgba(71, 85, 105, 0.4);
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.footer-badge-tag:hover {
+    background-color: var(--primary-color, #eb1a32);
+    color: #ffffff;
+    border-color: var(--primary-color, #eb1a32);
+    transform: translateY(-2px);
+}
+
+/* FAQ Icon Smooth Rotation */
+.faq-icon {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Calculator & Card Polishes */
+.calc-card {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+/* Comparison Badges */
+.comparison-badge-pro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #ecfdf5;
+    color: #047857;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    border: 1px solid #a7f3d0;
+}
+
+.comparison-badge-con {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #fef2f2;
+    color: #b91c1c;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    border: 1px solid #fecaca;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 64px;
+    }
+}
+
+/* Responsive Grid & Layout Utility Safeguards */
+@media (min-width: 1024px) {
+    .lg\:grid-cols-12 {
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    }
+    .lg\:col-span-8 {
+        grid-column: span 8 / span 8 !important;
+    }
+    .lg\:col-span-7 {
+        grid-column: span 7 / span 7 !important;
+    }
+    .lg\:col-span-5 {
+        grid-column: span 5 / span 5 !important;
+    }
+    .lg\:col-span-4 {
+        grid-column: span 4 / span 4 !important;
+    }
+    .lg\:col-span-3 {
+        grid-column: span 3 / span 3 !important;
+    }
+    .lg\:flex-row {
+        flex-direction: row !important;
+    }
+    .lg\:flex-col {
+        flex-direction: column !important;
+    }
+}
+
+/* Fleet Banner Card Responsive Layout */
+.fleet-banner-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .fleet-banner-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .fleet-banner-content {
+        flex: 1 1 65%;
+        max-width: 68%;
+    }
+    .fleet-banner-actions {
+        flex: 0 0 30%;
+        max-width: 32%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+}
+
+
+

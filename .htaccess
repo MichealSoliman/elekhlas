@@ -1,0 +1,81 @@
+RewriteEngine On
+
+# 1. SEO 301 Redirects
+RewriteRule ^furniture-moving-in-riyadh(?:/index\.html)?/?$ /furniture-moving-within-riyadh/ [R=301,L,NC]
+RewriteRule ^blogs/best-furniture-moving-companies-in-riyadh(?:/index\.html)?/?$ / [R=301,L,NC]
+RewriteRule ^blogs/mistakes-to-avoid-when-moving-furniture-in-riyadh(?:/index\.html)?/?$ /blogs/furniture-moving-mistakes-in-riyadh/ [R=301,L,NC]
+RewriteRule ^furniture-dismantling-and-assembly-in-Jeddah(?:/index\.html)?/?$ /furniture-dismantling-and-assembly-in-riyadh/ [R=301,L,NC]
+RewriteRule ^blogs/furniture-moving-for-homes-and-apartments-in-riyadh(?:/index\.html)?/?$ /home-furniture-moving-in-riyadh/ [R=301,L,NC]
+# Merged pages (keyword cannibalization cleanup)
+RewriteRule ^blogs/best-furniture-moving-company-in-riyadh(?:/index\.html)?/?$ / [R=301,L,NC]
+RewriteRule ^blogs/riyadh-furniture-moving-company(?:/index\.html)?/?$ / [R=301,L,NC]
+RewriteRule ^blogs/your-comprehensive-guide-to-furniture-moving-costs-in-riyadh(?:/index\.html)?/?$ /blogs/furniture-moving-prices/ [R=301,L,NC]
+RewriteRule ^blogs/furniture-moving-company-in-al-yasmin-district-riyadh(?:/index\.html)?/?$ /areas/hayu-alyasamin/ [R=301,L,NC]
+# Old URLs still shown in Google (were returning 404)
+RewriteRule ^blogs/furniture-storage(?:/index\.html)?/?$ /furniture-storage-in-riyadh/ [R=301,L,NC]
+RewriteRule ^blogs/al-Ikhlas-furniture-moving(?:/index\.html)?/?$ /about/ [R=301,L,NC]
+RewriteRule ^riyadh-to-jeddah-moving(?:/index\.html)?/?$ /furniture-moving-between-cities/ [R=301,L,NC]
+
+# 1b. Block duplicate site copies & dev folders (only the shared footer may be served from /includes/)
+RewriteRule ^includes/(?!footer\.html$) - [F,L,NC]
+RewriteRule ^tools/ - [F,L,NC]
+
+# 2. Exclude analytics from all rewrites
+RewriteRule ^analytics(/.*)?$ - [L]
+
+# 3. HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://elekhlas-furniture.com%{REQUEST_URI} [R=301,L]
+
+# 4. WWW
+RewriteCond %{HTTP_HOST} ^www\.elekhlas-furniture\.com$ [NC]
+RewriteRule ^ https://elekhlas-furniture.com%{REQUEST_URI} [R=301,L]
+
+# 5. Remove index.html
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]|$) [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+# 6. Directory Settings
+DirectoryIndex index.html index.php
+Options -Indexes
+
+# 7. Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# 8. Browser Cache
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresDefault "access plus 7 days"
+</IfModule>
+
+# 9. Trailing Slash (Only for folders, NEVER for files or analytics)
+RewriteCond %{REQUEST_URI} !^/analytics
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# 10. Block Sensitive Files
+<FilesMatch "^(package\.json|package-lock\.json|tailwind\.config\.js|postcss\.config\.js|remaining_svgs\.json|\.sqlite|\.db|\.sql)$">
+    Require all denied
+</FilesMatch>
+RewriteRule ^(node_modules|src)/ - [F,L]
+
+# 11. Block debug/test scripts, backups and temp files (debug.php granted dashboard auth to anyone)
+<FilesMatch "^(debug\.php|test\.php|check_err\.php|cookies_temp\.txt|CHANGELOG\.md|sync_footer\.js|sync-footer\.bat)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(bak|bak_[A-Za-z0-9_]+|orig|old|py|pyc)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,16 @@
+/*
+ * Homepage stylesheet entry (builds to /dist/home.css).
+ * Unlike src/input.css it does NOT @import Google Fonts or FontAwesome:
+ * the homepage uses local Tajawal fonts (assets/css/style.css) and an inline SVG sprite,
+ * so those imports were only render-blocking requests.
+ * Build: npm run build:css:home
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+}
