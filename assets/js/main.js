@@ -526,7 +526,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.calculateMovingEstimate = function () {
         const homeSize = document.getElementById('calc-home-size');
         const packOption = document.getElementById('calc-pack-opt');
-        const craneOption = document.getElementById('calc-crane-opt');
 
         if (!homeSize) return;
 
@@ -554,9 +553,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (packOption && packOption.checked) {
             extrasList.push('تغليف أثاث شامل');
         }
-        if (craneOption && craneOption.checked) {
-            extrasList.push('ونش رفع الأثاث');
-        }
 
         const priceDisplay = document.getElementById('calc-result-price');
         const whatsappBtn = document.getElementById('calc-whatsapp-btn');
@@ -582,7 +578,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Attach calculator listeners
-    const calcInputs = document.querySelectorAll('#calc-home-size, #calc-pack-opt, #calc-crane-opt');
+    const calcInputs = document.querySelectorAll('#calc-home-size, #calc-pack-opt');
     calcInputs.forEach(input => {
         input.addEventListener('change', window.calculateMovingEstimate);
     });
