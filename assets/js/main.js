@@ -381,7 +381,7 @@ if (mobileMenu) {
 // ==========================================
 console.log('%c🚚 شركة الإخلاص لنقل الأثاث', 'color: #eb1a32; font-size: 24px; font-weight: bold;');
 console.log('%cموقع مصمم باحترافية عالية', 'color: #333; font-size: 14px;');
-console.log('%cللتواصل: 0542910669 | واتساب: 0542910669', 'color: #25d366; font-size: 12px;');
+console.log('%cللتواصل: 0565361982 | واتساب: 0565361982', 'color: #25d366; font-size: 12px;');
 
 // ==========================================
 // 18. Page Load Complete
@@ -503,10 +503,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!document.querySelector('.floating-actions')) {
         const floatingHTML = `
         <div class="floating-actions fixed bottom-6 left-6 z-50 flex flex-col gap-3">
-            <a href="https://wa.me/966542910669" target="_blank" rel="noopener" class="w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="تواصل عبر الواتساب">
+            <a href="https://wa.me/966565361982" target="_blank" rel="noopener" class="w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="تواصل عبر الواتساب">
                 <svg class="w-6 h-6 fill-current" style="width: 24px; height: 24px;" viewBox="0 0 24 24"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.762.459 3.48 1.332 4.992l-1.417 5.176 5.305-1.391c1.457.795 3.097 1.214 4.767 1.215h.004c5.505 0 9.988-4.478 9.989-9.984 0-2.667-1.037-5.175-2.925-7.062a9.925 9.925 0 00-7.065-2.934zm5.759 14.175c-.244.688-1.42 1.314-1.956 1.398-.49.076-1.12.11-1.808-.11-.424-.135-.972-.317-1.682-.624-2.966-1.285-4.887-4.296-5.037-4.495-.148-.198-1.205-1.604-1.205-3.059 0-1.455.762-2.172 1.033-2.464.272-.292.597-.365.795-.365.198 0 .397.002.571.011.185.009.434-.07.68.52.247.592.839 2.052.913 2.2.074.148.123.322.025.518-.098.196-.148.318-.293.49-.148.172-.311.385-.444.518-.148.148-.302.31-.13.606.172.296.766 1.265 1.644 2.047 1.13.007 2.083.743 2.378.89.296.148.468.123.64-.074.172-.197.74-0.864.938-1.16.198-.296.396-.247.667-.148.272.099 1.728.815 2.024.963.296.148.468.123.568.346.074.123.074.715-.17 1.403z"/></svg>
             </a>
-            <a href="tel:+966542910669" class="w-12 h-12 bg-primary hover:bg-primary-dark text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="اتصال فوري">
+            <a href="tel:+966565361982" class="w-12 h-12 bg-primary hover:bg-primary-dark text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" aria-label="اتصال فوري">
                 <svg class="w-5.5 h-5.5 fill-current" style="width: 22px; height: 22px;" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             </a>
         </div>
@@ -565,7 +565,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (whatsappBtn) {
             const extraStr = extrasList.length ? extrasList.join(' + ') : 'خدمة نقل أساسية';
             const msg = 'مرحباً شركة الإخلاص لنقل العفش بالرياض، أود الاستفسار وحجز موعد معاينة:\n• نوع السكن: ' + label + '\n• الخدمات الإضافية: ' + extraStr + '\n• السعر التقديري: ' + priceStr + '\nأرجو تأكيد الموعد المناسب، شكراً لكم.';
-            whatsappBtn.href = 'https://wa.me/966542910669?text=' + encodeURIComponent(msg);
+            whatsappBtn.href = 'https://wa.me/966565361982?text=' + encodeURIComponent(msg);
         }
 
         // GA4 tracking event
