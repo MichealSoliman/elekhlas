@@ -11,6 +11,13 @@ RewriteRule ^blogs/best-furniture-moving-company-in-riyadh(?:/index\.html)?/?$ /
 RewriteRule ^blogs/riyadh-furniture-moving-company(?:/index\.html)?/?$ / [R=301,L,NC]
 RewriteRule ^blogs/your-comprehensive-guide-to-furniture-moving-costs-in-riyadh(?:/index\.html)?/?$ /blogs/furniture-moving-prices/ [R=301,L,NC]
 RewriteRule ^blogs/furniture-moving-company-in-al-yasmin-district-riyadh(?:/index\.html)?/?$ /areas/hayu-alyasamin/ [R=301,L,NC]
+# Merged thin pages (2026-12-20)
+RewriteRule ^furniture-moving-between-cities/riyadh-to-(jeddah|makkah|dammam|khobar|madinah|qassim|abha|taif|tabuk)(?:/index\.html)?/?$ /furniture-moving-between-cities/ [R=301,L,NC]
+RewriteRule ^areas/hayu-(alsahafa|hittin|alarid)(?:/index\.html)?/?$ /areas/north-riyadh/ [R=301,L,NC]
+RewriteRule ^areas/hayu-(alrawdah)(?:/index\.html)?/?$ /areas/east-riyadh/ [R=301,L,NC]
+RewriteRule ^areas/hayu-(almalaz)(?:/index\.html)?/?$ /areas/central-riyadh/ [R=301,L,NC]
+RewriteRule ^areas/hayu-(alshifa)(?:/index\.html)?/?$ /areas/south-riyadh/ [R=301,L,NC]
+RewriteRule ^areas/hayu-(alsuwaidi|dhahrat-laban)(?:/index\.html)?/?$ /areas/west-riyadh/ [R=301,L,NC]
 # Old URLs still shown in Google (were returning 404)
 RewriteRule ^blogs/furniture-storage(?:/index\.html)?/?$ /furniture-storage-in-riyadh/ [R=301,L,NC]
 RewriteRule ^blogs/al-Ikhlas-furniture-moving(?:/index\.html)?/?$ /about/ [R=301,L,NC]
